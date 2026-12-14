@@ -4,7 +4,6 @@
 
 [![Zotero 8/9/10](https://img.shields.io/badge/Zotero-8%2F9%2F10-green?style=flat-square&logo=zotero&logoColor=CC2936)](https://www.zotero.org/)
 [![稳定版](https://img.shields.io/github/v/release/Infinity4B/zotero-hjfy-split-reader?style=flat-square&label=%E7%A8%B3%E5%AE%9A%E7%89%88&color=brightgreen)](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/latest)
-[![测试版](https://img.shields.io/github/v/release/Infinity4B/zotero-hjfy-split-reader?include_prereleases&style=flat-square&label=%E6%B5%8B%E8%AF%95%E7%89%88&color=orange)](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases)
 [![下载量](https://img.shields.io/github/downloads/Infinity4B/zotero-hjfy-split-reader/latest/hjfy-split-reader.xpi?style=flat-square&label=%E7%A8%B3%E5%AE%9A%E7%89%88%E4%B8%8B%E8%BD%BD&color=blue)](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/Infinity4B/zotero-hjfy-split-reader/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/Infinity4B/zotero-hjfy-split-reader/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Infinity4B/zotero-hjfy-split-reader?style=flat-square)](LICENSE)
@@ -16,13 +15,13 @@
 [简体中文](README.md) | [English](doc/README-en.md)
 
 > [!IMPORTANT]
-> **v0.2.0-rc1 测试版已发布，欢迎试用和反馈。**
+> **v0.2.0 正式版已发布，建议尽快升级。**
 >
-> 本文档按 v0.2.0-rc1 编写。HJFY 现在未解锁时只提供前 5 页译文，稳定版 v0.1.7 无法区分这种预览版；测试版新增了预览识别、登录 HJFY 账号和用额度解锁全文（标注 🧪 的部分）。
+> HJFY 目前未解锁时只提供前 5 页预览译文，旧版 `v0.1.7` 无法区分预览版与完整译文。`v0.2.0` 正式支持预览识别、登录 HJFY 账号和按页确认解锁全文（在有效期的 arXiv 畅读卡下可直接获取全文）。
 >
-> - 下载测试版：[hjfy-split-reader.xpi（v0.2.0-rc1）](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/download/v0.2.0-rc1/hjfy-split-reader.xpi)，安装方法与稳定版相同，直接覆盖安装即可
-> - 稳定版的自动更新**不会**推送测试版，需要手动安装一次
-> - 遇到问题请到 [Issues](https://github.com/Infinity4B/zotero-hjfy-split-reader/issues) 反馈，测试版反馈稳定后会发布 v0.2.0 正式版
+> - 已安装 `v0.1.7` 等稳定版的用户，可通过 Zotero 自动更新升级，或下载最新 [hjfy-split-reader.xpi](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/latest/download/hjfy-split-reader.xpi) 直接覆盖安装
+> - 此前手动安装过 `v0.2.0-rc1` 测试版的用户，由于测试版使用独立更新通道，请手动覆盖安装一次 `v0.2.0` 正式版以切回稳定版自动更新
+> - 遇到问题请到 [Issues](https://github.com/Infinity4B/zotero-hjfy-split-reader/issues) 反馈
 
 ## 功能
 
@@ -33,8 +32,8 @@
 - 同一条目有多个版本的原文 PDF 时，右键主条目会自动选择版本号最高的原文
 - 本地 PDF 的版本一旦确认便不会自动切换；HJFY 返回其他版本时停止下载
 - HJFY 任务排队、源码准备及 PDF 地址延迟生成时，自动等待并继续轮询
-- 🧪 识别 HJFY 的预览版译文（未解锁时仅前 5 页），不会把它当作完整译文保存或复用
-- 🧪 登录 HJFY 后，可在确认扣除的页数后使用账号额度解锁全文；未解锁时先以「幻觉翻译预览」附件分屏打开
+- 识别 HJFY 的预览版译文（未解锁时仅前 5 页），不会把它当作完整译文保存或复用
+- 登录 HJFY 后，可在确认扣除的页数/积分后解锁全文（在有效期的 arXiv 畅读卡下可直接获取全文）；未解锁时先以「幻觉翻译预览」附件分屏打开
 - 自动将原文 PDF 和译文 PDF 以单标签页分屏方式打开
 - 默认以右侧译文窗格为主窗格，左侧原文跟随译文滚动
 - 保留分屏阅读器的交换左右窗格等能力
@@ -62,11 +61,9 @@
 
 如果 HJFY 对当前论文要求登录后才能创建翻译任务，插件会在 Zotero 内打开 HJFY 登录页。登录状态保存在 Zotero 中，登录后重新执行即可。
 
-### 🧪 预览版与解锁全文
+### 预览版与解锁全文
 
-> 本节功能需要 [v0.2.0-rc1 测试版](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/tag/v0.2.0-rc1)。
-
-HJFY 目前未解锁时只提供前 5 页的预览版译文，全文需要使用账号额度解锁，扣除的页数以 HJFY 的报价为准。
+HJFY 目前未解锁时只提供前 5 页的预览版译文，全文需登录账号后按译文页数消耗积分（目前网页端为 1 页 = 1 积分，以 HJFY 实时报价为准）解锁，或在有效期的 arXiv 畅读卡下直接获取。
 
 - 未登录：弹窗让你选择「查看预览版」「登录」或「取消」。查看预览版会保存并打开标注为「幻觉翻译预览」的附件；已保存过预览的论文不再询问，直接打开预览
 - 也可以在插件设置的「幻觉翻译账号」中登录、查看登录状态和剩余额度，或退出登录
@@ -91,9 +88,7 @@ HJFY 目前未解锁时只提供前 5 页的预览版译文，全文需要使用
 
 ## 安装
 
-1. 下载 `.xpi`：
-   - 测试版（推荐，支持预览识别与解锁全文）：[v0.2.0-rc1](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/download/v0.2.0-rc1/hjfy-split-reader.xpi)
-   - 稳定版：[最新稳定版](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/latest)，所有版本见 [Releases](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases)
+1. 从 [最新稳定版](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/latest) 下载 `hjfy-split-reader.xpi`（全部历史版本见 [Releases](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases)）
 2. 如果浏览器把 `.xpi` 当作 Firefox 扩展处理，请右键链接选择“另存为”
 3. 在 Zotero 中打开 `工具` -> `插件`
 4. 点击右上角齿轮 -> `Install Plugin From File...`
@@ -172,6 +167,12 @@ git push origin vx.y.z
 - `.github/workflows/release.yml` 是由 `v*` tag 触发的，所以 tag 必须放在最后一步。
 - `npm test` 运行 Node 单元测试；需要 Zotero 环境的集成测试使用 `npm run test:zotero`。
 - 如果只是格式问题，先运行 `npx prettier --write .` 或 `npm run lint:fix`，再重新检查。
+
+## 免责声明
+
+- 本项目为独立开源的第三方 Zotero 插件，与幻觉翻译（`hjfy.top`）及 Zotero 官方均无隶属或合作关系。
+- 插件依赖 `hjfy.top` 当前的网页与接口行为；其服务可用性、接口变更、预览页数限制、积分与畅读卡等计费规则均以幻觉翻译官网实际规定为准，本项目无法保证第三方服务持续可用或收费规则不变。
+- 登录账号、提交翻译任务及解锁全文均需由用户自行确认，由此产生的账号额度消耗及相关风险由用户自行承担。
 
 ## 第三方来源与许可
 

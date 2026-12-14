@@ -4,7 +4,6 @@
 
 [![Zotero 8/9/10](https://img.shields.io/badge/Zotero-8%2F9%2F10-green?style=flat-square&logo=zotero&logoColor=CC2936)](https://www.zotero.org/)
 [![Stable](https://img.shields.io/github/v/release/Infinity4B/zotero-hjfy-split-reader?style=flat-square&label=stable&color=brightgreen)](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/latest)
-[![Pre-release](https://img.shields.io/github/v/release/Infinity4B/zotero-hjfy-split-reader?include_prereleases&style=flat-square&label=pre-release&color=orange)](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases)
 [![Downloads](https://img.shields.io/github/downloads/Infinity4B/zotero-hjfy-split-reader/latest/hjfy-split-reader.xpi?style=flat-square&label=stable%20downloads&color=blue)](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/Infinity4B/zotero-hjfy-split-reader/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/Infinity4B/zotero-hjfy-split-reader/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Infinity4B/zotero-hjfy-split-reader?style=flat-square)](../LICENSE)
@@ -16,13 +15,13 @@ For Zotero 8 / 9 / 10. The plugin detects the exact arXiv version of your local 
 [简体中文](../README.md) | [English](README-en.md)
 
 > [!IMPORTANT]
-> **v0.2.0-rc1 pre-release is out. Please try it and send feedback.**
+> **v0.2.0 stable is out. Upgrading is recommended.**
 >
-> This document describes v0.2.0-rc1. HJFY now serves only the first 5 pages until a paper is unlocked, and stable v0.1.7 cannot tell such previews apart. The pre-release adds preview detection, HJFY account login, and full-text unlock with your quota (sections marked 🧪).
+> HJFY currently serves only the first 5 pages until a paper is unlocked, and older `v0.1.7` cannot tell such previews apart from full translations. `v0.2.0` adds preview detection, HJFY account login, and confirmation-gated full-text unlock with your account quota (or direct full-text access with an active arXiv Pass).
 >
-> - Download the pre-release: [hjfy-split-reader.xpi (v0.2.0-rc1)](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/download/v0.2.0-rc1/hjfy-split-reader.xpi). Install it the same way as the stable release, over your existing installation
-> - Automatic updates of the stable release do **not** deliver pre-releases, so install it manually once
-> - Please report problems in [Issues](https://github.com/Infinity4B/zotero-hjfy-split-reader/issues). v0.2.0 final will follow once pre-release feedback settles
+> - Users on `v0.1.7` or earlier stable releases can upgrade via Zotero automatic updates or by installing the latest [hjfy-split-reader.xpi](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/latest/download/hjfy-split-reader.xpi) over the existing installation
+> - Users who manually installed the `v0.2.0-rc1` pre-release should install `v0.2.0` manually once to switch back from the beta update channel to the stable update channel
+> - Please report issues on [Issues](https://github.com/Infinity4B/zotero-hjfy-split-reader/issues)
 
 ## Features
 
@@ -33,8 +32,8 @@ For Zotero 8 / 9 / 10. The plugin detects the exact arXiv version of your local 
 - Selects the highest detected version when a parent item contains multiple source PDFs
 - Keeps the confirmed local PDF version as the immutable target and stops if HJFY returns another version
 - Keeps polling while HJFY prepares sources, queues translation tasks, or delays publishing the finished PDF URL
-- 🧪 Detects HJFY preview translations (only the first 5 pages until unlocked) and never saves or reuses them as full translations
-- 🧪 After you log in to HJFY, unlocks the full translation with your account quota once you confirm the page cost; until then, opens a `幻觉翻译预览` (preview) attachment
+- Detects HJFY preview translations (only the first 5 pages until unlocked) and never saves or reuses them as full translations
+- After you log in to HJFY, unlocks the full translation with your account quota once you confirm the page cost (or fetches the full text directly with an active arXiv Pass); until then, opens a `幻觉翻译预览` (preview) attachment
 - Opens the source PDF and translated PDF in a single split-view reader tab
 - Makes the translated pane on the right the default primary pane, so the source pane follows its scrolling
 - Keeps Split-View Reader capabilities such as pane swapping
@@ -64,11 +63,9 @@ The screenshots below show the Chinese Zotero UI, which is the default presentat
 
 If HJFY requires login to create a translation task, the plugin opens the HJFY login page inside Zotero. The login is kept in Zotero, so run the action again after logging in.
 
-### 🧪 Previews and full-text unlock
+### Previews and full-text unlock
 
-> This section requires the [v0.2.0-rc1 pre-release](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/tag/v0.2.0-rc1).
-
-HJFY now serves only a 5-page preview until a paper is unlocked with account quota; the number of pages charged is whatever HJFY quotes.
+HJFY currently serves only a 5-page preview until a paper is unlocked with account quota (currently 1 page = 1 credit on the web UI; the exact cost is whatever HJFY quotes) or accessed under an active arXiv Pass.
 
 - Not logged in: a dialog offers `View preview`, `Log in`, or `Cancel`. Viewing the preview saves and opens an attachment marked `幻觉翻译预览`; papers that already have a saved preview open it directly without asking
 - You can also log in from the plugin preferences under `HJFY Account`, which shows the login status and remaining quota and lets you log out
@@ -93,9 +90,7 @@ Legacy translation attachments without a version cannot be verified, so the plug
 
 ## Install
 
-1. Download the `.xpi`:
-   - Pre-release (recommended; supports preview detection and full-text unlock): [v0.2.0-rc1](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/download/v0.2.0-rc1/hjfy-split-reader.xpi)
-   - Stable: [latest stable release](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/latest); all versions are on [Releases](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases)
+1. Download `hjfy-split-reader.xpi` from the [latest stable release](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases/latest) (all releases are listed on [Releases](https://github.com/Infinity4B/zotero-hjfy-split-reader/releases))
 2. If your browser treats the `.xpi` as a Firefox extension, right-click the link and choose "Save Link As..."
 3. In Zotero, open `Tools` -> `Plugins`
 4. Click the gear icon -> `Install Plugin From File...`
@@ -134,6 +129,12 @@ Build output is written to `.scaffold/build/`, including:
 
 - `.scaffold/build/hjfy-split-reader.xpi`
 - `.scaffold/build/update.json`
+
+## Disclaimer
+
+- This project is an independent, open-source third-party Zotero plugin and is not affiliated with or endorsed by HJFY (`hjfy.top`) or Zotero.
+- The plugin relies on `hjfy.top`'s current web pages and APIs. Service availability, API changes, preview limits, and credit or arXiv Pass pricing rules are governed solely by HJFY and may change without notice.
+- Logging in, submitting translation tasks, and unlocking full translations all require your explicit confirmation; any quota consumption or related risks are your own responsibility.
 
 ## Third-Party Notices
 
